@@ -1,59 +1,55 @@
-public class TicTacToe {
+class TicTacToe {
 
-    // Method to check winner
-    public static char checkWinner(char[][] board) {
-        int n = board.length;
+    // Function to check if there is a winner
+    public static boolean hasWinner(char[][] board) {
+        // Check rows and columns
+        for (int i = 0; i < 3; i++) {
+            if (board[i][0] != '-' && board[i][0] == board[i][1] && board[i][1] == board[i][2])
+                return true;
 
-        // Check rows
-        for (int i = 0; i < n; i++) {
-            if (board[i][0] != '-' &&
-                    board[i][0] == board[i][1] &&
-                    board[i][1] == board[i][2]) {
-                return board[i][0];
-            }
+            if (board[0][i] != '-' && board[0][i] == board[1][i] && board[1][i] == board[2][i])
+                return true;
         }
 
-        // Check columns
-        for (int j = 0; j < n; j++) {
-            if (board[0][j] != '-' &&
-                    board[0][j] == board[1][j] &&
-                    board[1][j] == board[2][j]) {
-                return board[0][j];
-            }
-        }
+        // Check diagonals
+        if (board[0][0] != '-' && board[0][0] == board[1][1] && board[1][1] == board[2][2])
+            return true;
 
-        // Check main diagonal
-        if (board[0][0] != '-' &&
-                board[0][0] == board[1][1] &&
-                board[1][1] == board[2][2]) {
-            return board[0][0];
-        }
+        if (board[0][2] != '-' && board[0][2] == board[1][1] && board[1][1] == board[2][0])
+            return true;
 
-        // Check anti-diagonal
-        if (board[0][2] != '-' &&
-                board[0][2] == board[1][1] &&
-                board[1][1] == board[2][0]) {
-            return board[0][2];
-        }
-
-        // No winner
-        return '-';
+        return false;
     }
 
-    // Example usage
+    // Function to detect draw condition
+    public static boolean isDraw(char[][] board) {
+        boolean isBoardFull = true;
+
+        // Check for empty cells
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j] == '-') {
+                    isBoardFull = false;
+                    break;
+                }
+            }
+        }
+
+        // Draw if board is full and no winner
+        return isBoardFull && !hasWinner(board);
+    }
+
     public static void main(String[] args) {
         char[][] board = {
                 {'X', 'O', 'X'},
-                {'O', 'X', 'O'},
+                {'X', 'O', 'O'},
                 {'O', 'X', 'X'}
         };
 
-        char winner = checkWinner(board);
-
-        if (winner != '-') {
-            System.out.println("Winner is: " + winner);
+        if (isDraw(board)) {
+            System.out.println("Game is a Draw!");
         } else {
-            System.out.println("No winner yet.");
+            System.out.println("Game is not a Draw.");
         }
     }
 }
