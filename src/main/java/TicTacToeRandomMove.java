@@ -1,94 +1,59 @@
-import java.util.Scanner;
-
 public class TicTacToe {
 
-    static char[][] board = {
-            {' ', ' ', ' '},
-            {' ', ' ', ' '},
-            {' ', ' ', ' '}
-    };
+    // Method to check winner
+    public static char checkWinner(char[][] board) {
+        int n = board.length;
 
-    static char currentPlayer = 'X';
+        // Check rows
+        for (int i = 0; i < n; i++) {
+            if (board[i][0] != '-' &&
+                    board[i][0] == board[i][1] &&
+                    board[i][1] == board[i][2]) {
+                return board[i][0];
+            }
+        }
 
+        // Check columns
+        for (int j = 0; j < n; j++) {
+            if (board[0][j] != '-' &&
+                    board[0][j] == board[1][j] &&
+                    board[1][j] == board[2][j]) {
+                return board[0][j];
+            }
+        }
+
+        // Check main diagonal
+        if (board[0][0] != '-' &&
+                board[0][0] == board[1][1] &&
+                board[1][1] == board[2][2]) {
+            return board[0][0];
+        }
+
+        // Check anti-diagonal
+        if (board[0][2] != '-' &&
+                board[0][2] == board[1][1] &&
+                board[1][1] == board[2][0]) {
+            return board[0][2];
+        }
+
+        // No winner
+        return '-';
+    }
+
+    // Example usage
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        boolean gameOver = false;
+        char[][] board = {
+                {'X', 'O', 'X'},
+                {'O', 'X', 'O'},
+                {'O', 'X', 'X'}
+        };
 
-        while (!gameOver) {
-            printBoard();
+        char winner = checkWinner(board);
 
-            System.out.println("Player " + currentPlayer + ", enter row (0-2) and column (0-2): ");
-            int row = sc.nextInt();
-            int col = sc.nextInt();
-
-            // Validate move
-            if (row < 0 || row > 2 || col < 0 || col > 2 || board[row][col] != ' ') {
-                System.out.println("Invalid move! Try again.");
-                continue;
-            }
-
-            // Place move
-            board[row][col] = currentPlayer;
-
-            // Check win
-            if (checkWin()) {
-                printBoard();
-                System.out.println("Player " + currentPlayer + " wins!");
-                gameOver = true;
-            }
-            // Check draw
-            else if (checkDraw()) {
-                printBoard();
-                System.out.println("It's a draw!");
-                gameOver = true;
-            }
-            // Switch turn
-            else {
-                currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
-            }
+        if (winner != '-') {
+            System.out.println("Winner is: " + winner);
+        } else {
+            System.out.println("No winner yet.");
         }
-
-        sc.close();
-    }
-
-    static void printBoard() {
-        System.out.println("\nBoard:");
-        for (int i = 0; i < 3; i++) {
-            System.out.println(board[i][0] + " | " + board[i][1] + " | " + board[i][2]);
-            if (i < 2) System.out.println("--+---+--");
-        }
-    }
-
-    static boolean checkWin() {
-        // Rows & Columns
-        for (int i = 0; i < 3; i++) {
-            if (board[i][0] == currentPlayer &&
-                    board[i][1] == currentPlayer &&
-                    board[i][2] == currentPlayer) return true;
-
-            if (board[0][i] == currentPlayer &&
-                    board[1][i] == currentPlayer &&
-                    board[2][i] == currentPlayer) return true;
-        }
-
-        // Diagonals
-        if (board[0][0] == currentPlayer &&
-                board[1][1] == currentPlayer &&
-                board[2][2] == currentPlayer) return true;
-
-        if (board[0][2] == currentPlayer &&
-                board[1][1] == currentPlayer &&
-                board[2][0] == currentPlayer) return true;
-
-        return false;
-    }
-
-    static boolean checkDraw() {
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                if (board[i][j] == ' ') return false;
-            }
-        }
-        return true;
     }
 }
